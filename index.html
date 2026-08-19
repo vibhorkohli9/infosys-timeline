@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infosys: Sikka — Murthy Timeline</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --border: #2a2a2a;
+            --text: #e4e4e4;
+            --text-dim: #888;
+            --accent: #ff6b35;
+            --accent-soft: #ff6b3520;
+            --link: #64b5f6;
+            --quote: #81c784;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        header { text-align: center; margin-bottom: 60px; border-bottom: 1px solid var(--border); padding-bottom: 40px; }
+        h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+        .subtitle { color: var(--text-dim); font-size: 16px; }
+        .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 16px;
+        }
+        .section { margin-bottom: 50px; }
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .person-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 6px;
+        }
+        .person-name { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+        .person-role { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        .year-marker {
+            position: relative;
+            margin: 40px 0 24px 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .year-marker::before {
+            content: "";
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--bg);
+        }
+        .event {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .event::before {
+            content: "";
+            position: absolute;
+            left: -24px;
+            top: 24px;
+            width: 10px;
+            height: 10px;
+            background: var(--text-dim);
+            border-radius: 50%;
+            border: 2px solid var(--bg);
+        }
+        .event-date {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .event-text { color: var(--text); margin-bottom: 12px; }
+        .event-text strong { color: #fff; font-weight: 600; }
+        .quote-block {
+            border-left: 3px solid var(--quote);
+            padding-left: 16px;
+            margin: 12px 0;
+            color: #b0b0b0;
+            font-style: italic;
+        }
+        .source-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--link);
+            text-decoration: none;
+            margin-top: 8px;
+            padding: 4px 10px;
+            background: rgba(100,181,246,0.08);
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .source-link:hover { background: rgba(100,181,246,0.15); text-decoration: underline; }
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .number-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .number-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        .number-label { font-size: 13px; color: var(--text-dim); }
+        .collapsible {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .collapsible-header {
+            padding: 16px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        .collapsible-header:hover { background: rgba(255,255,255,0.02); }
+        .collapsible-content {
+            padding: 0 20px 20px 20px;
+            display: none;
+        }
+        .collapsible.open .collapsible-content { display: block; }
+        .collapsible-icon { transition: transform 0.2s; color: var(--text-dim); }
+        .collapsible.open .collapsible-icon { transform: rotate(180deg); }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 13px;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 24px; }
+            .people-grid { grid-template-columns: 1fr; }
+            .numbers-grid { grid-template-columns: 1fr 1fr; }
+            .timeline { padding-left: 20px; }
+            .timeline::before { left: 4px; }
+            .year-marker::before { left: -20px; width: 10px; height: 10px; }
+            .event::before { left: -16px; width: 8px; height: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Infosys: Sikka — Murthy</h1>
+    <div class="subtitle">A complete factual timeline. No analysis. No heroes. No villains.</div>
+    <div class="badge">Free Resource for Classroom Use</div>
+</header>
+
+<!-- PEOPLE -->
+<div class="section">
+    <div class="section-title">The People</div>
+    <div class="people-grid">
+        <div class="person-card">
+            <div class="person-name">Vishal Sikka</div>
+            <div class="person-role">First non-founder CEO & MD (Aug 2014 – Aug 2017). Former SAP Executive Board member. PhD, Stanford.</div>
+        </div>
+        <div class="person-card">
+            <div class="person-name">Narayana Murthy</div>
+            <div class="person-role">Co-founder (1981). CEO 1981–2002. Executive Chairman 2013–2014. Chairman Emeritus from Oct 2014.</div>
+        </div>
+        <div class="person-card">
+            <div class="person-name">R. Seshasayee</div>
+            <div class="person-role">Non-Executive Chairman (from June 2015). Former Vice-Chairman, Ashok Leyland.</div>
+        </div>
+        <div class="person-card">
+            <div class="person-name">Rajiv Bansal</div>
+            <div class="person-role">CFO until Oct 2015. Later joined Ola as CFO. Received ₹17.38 crore severance.</div>
+        </div>
+        <div class="person-card">
+            <div class="person-name">David Kennedy</div>
+            <div class="person-role">General Legal Counsel until Dec 2016 resignation. Received special $1M severance.</div>
+        </div>
+        <div class="person-card">
+            <div class="person-name">Ritika Suri</div>
+            <div class="person-role">EVP, large deals. Led Panaya acquisition. Resigned July 2017.</div>
+        </div>
+        <div class="person-card">
+            <div class="person-name">The Founders' Camp</div>
+            <div class="person-role">Murthy, Nilekani, Gopalakrishnan, Shibulal, Dinesh. Combined promoter stake: ~12.75%.</div>
+        </div>
+        <div class="person-card">
+            <div class="person-name">The Board (2017)</div>
+            <div class="person-role">Seshasayee, Venkatesan, Lehman, Etchemendy, Mazumdar-Shaw, Kudva, Sinha, Prahlad, Sundaram.</div>
+        </div>
+    </div>
+</div>
+
+<!-- COMPANY -->
+<div class="section">
+    <div class="section-title">The Company</div>
+    <p style="color: var(--text-dim); font-size: 14px; line-height: 1.8;">
+        <strong style="color: var(--text);">Infosys Ltd.</strong> Founded 1981. India's second-largest IT services company. 
+        Listed on BSE, NSE, NYSE. Revenue crossed $10 billion in 2016. 
+        Market cap peaked at over $45 billion. Founded by seven engineers in Pune with $250.
+    </p>
+</div>
+
+<!-- TIMELINE -->
+<div class="section">
+    <div class="section-title">The Timeline</div>
+    <div class="timeline">
+
+        <div class="year-marker">2014</div>
+
+        <div class="event">
+            <div class="event-date">June 12, 2014</div>
+            <div class="event-text">
+                Infosys announces appointment of <strong>Vishal Sikka</strong> as first non-founder CEO & MD. 
+                Murthy, then Executive Chairman, says: 
+                <em>"Vishal brings valuable experience as a leader of a large, global corporation. His illustrious track record and value system make him an ideal choice to lead Infosys."</em>
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz: Full Timeline</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">August 2014</div>
+            <div class="event-text">
+                Sikka takes charge. Between 2013 and 2014, Infosys had seen at least <strong>13 top-level exits</strong>.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">October 2014</div>
+            <div class="event-text">
+                Murthy steps down as non-executive chairman. Becomes <strong>Chairman Emeritus</strong>.
+            </div>
+            <a class="source-link" href="https://en.wikipedia.org/wiki/Infosys" target="_blank">→ Wikipedia: Infosys History</a>
+        </div>
+
+        <div class="year-marker">2015</div>
+
+        <div class="event">
+            <div class="event-date">February 2015</div>
+            <div class="event-text">
+                Infosys acquires <strong>Panaya Inc.</strong> — Israeli automation technology firm — for <strong>$200 million</strong>. 
+                Sikka says: <em>"The acquisition…will help amplify the potential of our people, freeing us from the drudgery of many repetitive tasks."</em>
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+            <a class="source-link" href="https://www.managementstudyguide.com/panaya-acquisition.htm" target="_blank" style="margin-left: 8px;">→ Management Study Guide: Panaya Controversy</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">April 2015</div>
+            <div class="event-text">
+                Infosys acquires <strong>Skava</strong> (digital experience solutions) for <strong>$120 million</strong>. 
+                Sikka announces <strong>"Vision 2020"</strong> — target of $20 billion revenue by 2020.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">June 2015</div>
+            <div class="event-text">
+                <strong>R. Seshasayee</strong> appointed new non-executive chairman.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">October 2015</div>
+            <div class="event-text">
+                <strong>Rajiv Bansal resigns as CFO.</strong> Infosys signs a severance agreement to pay him <strong>₹17.38 crore</strong> — equivalent to <strong>24 months' pay</strong> — in tranches. 
+                First tranche of ₹5.2 crore paid immediately. This was unprecedented in Infosys history; the norm was 3 months.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1393795/infosys-has-to-pay-rs12-crore-severance-to-ex-cfo-rajiv-bansal" target="_blank">→ Quartz: Bansal Arbitration</a>
+            <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/infosys-loses-arbitration-to-pay-former-cfo-more-than-rs-12-crore/articleshow/65853634.cms" target="_blank" style="margin-left: 8px;">→ Times of India</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">December 2015</div>
+            <div class="event-text">
+                <strong>David Kennedy</strong>, General Legal Counsel, resigns. Receives a special <strong>12-month severance</strong> of nearly <strong>$1 million</strong>, despite having an existing employment contract.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="year-marker">2016</div>
+
+        <div class="event">
+            <div class="event-date">February 2016</div>
+            <div class="event-text">
+                The Infosys board raises Sikka's compensation by <strong>55% to $11 million per year</strong> (from $7.08 million). 
+                Breakdown: $1M base, $3M variable, $2M RSUs, $5M stock options.
+            </div>
+            <div class="quote-block">
+                "The shareholder vote on Sikka's reappointment and pay hike: Only 23.57% of promoter (founder) votes were cast in favor. The founders voted against their own CEO's compensation."
+            </div>
+            <div class="event-text">
+                Sikka's response: <em>"I am not disappointed. I don't care. I have 100% backing of the board and support from the shareholders… I still respect the founders. Why they did this, you should ask them."</em>
+            </div>
+            <a class="source-link" href="https://chambers.com/articles/executive-compensation-in-india-summing-up-the-infosys-controversy" target="_blank">→ Chambers: Executive Compensation Analysis</a>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank" style="margin-left: 8px;">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">May 2016</div>
+            <div class="event-text">
+                Proxy advisory firms and analysts question the <strong>₹23.02 crore</strong> in severance and benefits paid to Bansal and Kennedy combined.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">September 2016</div>
+            <div class="event-text">
+                Infosys <strong>stops paying the balance ₹12.17 crore</strong> to Bansal after founders express displeasure.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">November 2016</div>
+            <div class="event-text">
+                Sikka tells a newspaper: <em>"My health has suffered for sure. It is a very complex transformation we are doing, far more complex than people understand."</em>
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">December 2016</div>
+            <div class="event-text">
+                <strong>The Founders' Meeting.</strong> Murthy, S.D. Shibulal, and Kris Gopalakrishnan meet Seshasayee and Sikka. 
+                They express <strong>unhappiness with Seshasayee</strong>, citing corporate governance issues.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="year-marker">2017</div>
+
+        <div class="event">
+            <div class="event-date">February 2017</div>
+            <div class="event-text">
+                Murthy gives a <strong>scathing interview to Economic Times</strong>:
+            </div>
+            <div class="quote-block">
+                "We have seen a concerning drop in governance standards at Infosys. Let me illustrate this with just one example. Providing huge severance pay (with 100% variable) to some departing employees while giving only 80% variable for employees in the company is one such example. Such payments raise doubts whether the company is using such payments as hush money to hide something."
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">February 2017</div>
+            <div class="event-text">
+                <strong>Anonymous whistleblower letters</strong> sent to SEBI and US SEC alleging wrongdoing in the Panaya acquisition. Claims included:
+                Panaya was overvalued; relatives of top Infosys officials had invested in Panaya indirectly through VC funds; 
+                former CFO Rajiv Bansal was not in favor of the deal; the acquisition may have benefited insiders.
+            </div>
+            <a class="source-link" href="https://www.managementstudyguide.com/panaya-acquisition.htm" target="_blank">→ Management Study Guide: Whistleblower Allegations</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">February 2017</div>
+            <div class="event-text">
+                Sikka calls the governance talk <em>"distracting"</em> and says he has <em>"good relations with the founders, including Murthy."</em> 
+                He says he meets Murthy five or six times a year.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">February 2017</div>
+            <div class="event-text">
+                Infosys board brushes aside concerns. Says decisions were made <em>"bona fide, in the overall interests of the company."</em>
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">June 2017</div>
+            <div class="event-text">
+                Infosys <strong>scraps Sikka's $20 billion revenue target by 2020.</strong> 
+                Reports emerge that founders were planning to sell their stakes. Infosys denies.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">June 2017</div>
+            <div class="event-text">
+                Two independent firms — <strong>Gibson Dunn & Crutcher</strong> (US law firm) and others — clear Infosys of all charges of financial impropriety in Panaya and Skava deals.
+            </div>
+            <div class="quote-block">
+                "We found no evidence whatsoever to support any of the new allegations in the complaints regarding wrongdoing by the company or its directors and employees."
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">June 23, 2017</div>
+            <div class="event-text">
+                Infosys board publishes a <strong>"Summary Finding Statement"</strong> on its website, exonerating management. 
+                Murthy is not satisfied. He wants the <strong>full reports</strong> made public.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">July 2017</div>
+            <div class="event-text">
+                <strong>Ritika Suri resigns.</strong> She was in charge of large deals and led the Panaya acquisition. 
+                She had been cleared by internal audit.
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">July 8, 2017</div>
+            <div class="event-text">
+                Murthy sends a <strong>detailed letter to the Infosys board</strong> demanding answers to whistleblower allegations. 
+                He asks 12 specific questions about Rajiv Bansal's objections to Panaya, whether any employee/relative benefited, 
+                the existence of an email from David Kennedy to Sikka about hiding the Bansal agreement, why the board approved unusual severance payments, 
+                and whether investigation scope was defined to protect the board.
+            </div>
+            <a class="source-link" href="https://www.forbesindia.com/article/special/narayana-murthy-makes-public-letters-to-advisors-and-infosys-board/47917/1" target="_blank">→ Forbes India: Murthy's Full Letters</a>
+            <a class="source-link" href="https://www.thehindu.com/incoming/full-text-of-narayana-murthys-aug-14-letter-slamming-infosys-board/article62044213.ece" target="_blank" style="margin-left: 8px;">→ The Hindu: Aug 14 Letter</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">August 2017</div>
+            <div class="event-text">
+                Infosys <strong>declines Murthy's request</strong> to make the Gibson Dunn report public. 
+                The board says releasing more details would <em>"inhibit the company's ability to conduct effective investigations into any matter in the future."</em>
+            </div>
+            <a class="source-link" href="https://www.thehindu.com/business/Industry/infosys-decides-to-sell-israeli-firm-panaya/article23528179.ece" target="_blank">→ The Hindu: Board Statement</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">August 18, 2017</div>
+            <div class="event-text">
+                <strong>Vishal Sikka resigns as MD & CEO of Infosys.</strong>
+            </div>
+            <div class="quote-block">
+                "Over the last many months and quarters, we have all been besieged by false, baseless, malicious, and increasingly personal attacks. Allegations that have been repeatedly proven false and baseless by multiple, independent investigations. But despite this, the attacks continue, and worse still, amplified by the very people from whom we all expected the most steadfast support in this great transformation."
+            </div>
+            <div class="quote-block">
+                "It is clear to me that despite our successes over the last three years, and the powerful seeds of innovation that we have sown, I cannot carry out my job as CEO and continue to create value, while also constantly defending against unrelenting, baseless/malicious and increasingly personal attacks."
+            </div>
+            <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/full-text-vishal-sikkas-resignation-letter/articleshow/60113867.cms" target="_blank">→ Times of India: Full Resignation Letter</a>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank" style="margin-left: 8px;">→ Quartz</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">August 18, 2017</div>
+            <div class="event-text">
+                The <strong>Infosys board issues a scathing statement</strong> blaming Murthy directly:
+            </div>
+            <div class="quote-block">
+                "Mr. Murthy's campaign against the board and the company has had the unfortunate effect to undermine the company's efforts to transform itself. The board has been engaged in a dialogue with the founder to resolve his concerns over the course of a year, trying earnestly to find feasible solutions within the boundaries of law and without compromising its independence. These dialogues have unfortunately not been successful."
+            </div>
+            <div class="quote-block">
+                "Murthy's continuous assault is the primary reason that Vishal Sikka has resigned despite strong board support."
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz: Board Statement</a>
+            <a class="source-link" href="https://www.forbesindia.com/article/special/narayana-murthy-makes-public-letters-to-advisors-and-infosys-board/47917/1" target="_blank" style="margin-left: 8px;">→ Forbes India</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">August 18, 2017</div>
+            <div class="event-text">
+                <strong>Murthy hits back</strong> with a public statement:
+            </div>
+            <div class="quote-block">
+                "I am extremely anguished by the allegations, tone and tenor of statements. I voluntarily left the Board in 2014 and am not seeking any money, position for children or power. My concern primarily was the deteriorating standard of corporate governance which I have repeatedly brought to the notice of the Infosys board."
+            </div>
+            <div class="quote-block">
+                "It is below my dignity to respond to such baseless insinuations. However, several shareholders who have read the whistle-blower report have told me that it is hard to believe a report produced by a set of lawyers hired by a set of accused, giving a clean chit to the accused, and the accused refusing to disclose why they got a clean chit! They say that this is not the way an impartial and objective investigation should be held."
+            </div>
+            <a class="source-link" href="https://www.thenewsminute.com/news/narayana-murthy-hits-back-infosys-says-below-my-dignity-respond-baseless-insinuations-66995" target="_blank">→ The News Minute: Murthy Response</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">August 14, 2017</div>
+            <div class="event-text">
+                Murthy releases a <strong>1,600+ word letter to "Advisors"</strong> and his July 8 letter to the board. Key excerpts:
+            </div>
+            <div class="quote-block">
+                "What do some well-meaning shareholders and I want from the Infosys board? Not money, not position for our children and not power. We just do not want the board to drive this institution to death through serious governance deficits in our own life time."
+            </div>
+            <div class="quote-block">
+                "The best way to ensure longevity of any corporation is by pursing good governance. Businesses will go through ups and downs and that is par for the course; but bad governance is not."
+            </div>
+            <div class="quote-block">
+                "I have not commented on Dr. Vishal Sikka's work as is made out by the media. I have not commented about his strategy or its execution since I have not seen him operate from the vantage point of an Infosys board member. I simply do not believe in commenting on anybody without data and facts. My problem is with governance at Infosys. I believe that the fault lies with the current board."
+            </div>
+            <div class="quote-block">
+                "Somehow, public has been made to think by some vested interests that this is a fight between Vishal and us, the founders and the early adopters. That is simply not true."
+            </div>
+            <div class="quote-block">
+                "The general belief among a large number of shareholders is that the current attitude of the board is a clear example of the worst board governance in India's corporate history."
+            </div>
+            <a class="source-link" href="https://www.forbesindia.com/article/special/narayana-murthy-makes-public-letters-to-advisors-and-infosys-board/47917/1" target="_blank">→ Forbes India: Full Letters</a>
+            <a class="source-link" href="https://www.thehindu.com/incoming/full-text-of-narayana-murthys-aug-14-letter-slamming-infosys-board/article62044213.ece" target="_blank" style="margin-left: 8px;">→ The Hindu: Full Text</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">August 2017</div>
+            <div class="event-text">
+                <strong>U.B. Pravin Rao appointed Interim CEO & MD.</strong>
+            </div>
+            <a class="source-link" href="https://en.wikipedia.org/wiki/Infosys" target="_blank">→ Wikipedia</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">August 24, 2017</div>
+            <div class="event-text">
+                <strong>Nandan Nilekani returns</strong> as non-executive Chairman. Murthy's ally and co-founder. 
+                The board that blamed Murthy is effectively dissolved.
+            </div>
+            <a class="source-link" href="https://en.wikipedia.org/wiki/Infosys" target="_blank">→ Wikipedia</a>
+        </div>
+
+        <div class="year-marker">2018</div>
+
+        <div class="event">
+            <div class="event-date">December 2017</div>
+            <div class="event-text">
+                <strong>Salil Parekh appointed CEO & MD</strong>, effective January 2, 2018. Former Capgemini executive.
+            </div>
+            <a class="source-link" href="https://en.wikipedia.org/wiki/Infosys" target="_blank">→ Wikipedia</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">April 2018</div>
+            <div class="event-text">
+                <strong>Infosys decides to sell Panaya and Skava.</strong> Classifies assets as "held for sale." 
+                Recognizes <strong>impairment loss of ₹118 crore ($18M)</strong> on Panaya. 
+                Standalone write-down: <strong>₹589 crore ($90M).</strong>
+            </div>
+            <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/infosys-decides-to-sell-its-subsidiary-panaya/articleshow/63749052.cms" target="_blank">→ Times of India: Panaya Sale</a>
+            <a class="source-link" href="https://www.thehindu.com/business/Industry/infosys-decides-to-sell-israeli-firm-panaya/article23528179.ece" target="_blank" style="margin-left: 8px;">→ The Hindu</a>
+        </div>
+
+        <div class="event">
+            <div class="event-date">September 18, 2018</div>
+            <div class="event-text">
+                <strong>Arbitration tribunal rules in favor of Rajiv Bansal.</strong> 
+                Infosys ordered to pay the <strong>remaining ₹12.17 crore</strong> of the ₹17.38 crore severance. 
+                The sole arbitrator — former Supreme Court judge <strong>R.V. Raveendran</strong> — dismisses Infosys' charges of breach of confidentiality and data deletion. 
+                Rejects Infosys' ₹143 crore counter-claim. Orders <strong>12% interest per annum</strong> from January 1, 2018.
+            </div>
+            <div class="quote-block">
+                "While the award acknowledges that Infosys had bona fide disputes, its counter-claim for refund of previously paid severance amount of Rs 5.2 crore and damages, has been rejected."
+            </div>
+            <a class="source-link" href="https://qz.com/india/1393795/infosys-has-to-pay-rs12-crore-severance-to-ex-cfo-rajiv-bansal" target="_blank">→ Quartz: Arbitration Win</a>
+            <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/infosys-loses-arbitration-to-pay-former-cfo-more-than-rs-12-crore/articleshow/65853634.cms" target="_blank" style="margin-left: 8px;">→ Times of India</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- THE NUMBERS -->
+<div class="section">
+    <div class="section-title">The Numbers</div>
+    <div class="numbers-grid">
+        <div class="number-card">
+            <div class="number-value">$200M</div>
+            <div class="number-label">Panaya acquisition (Feb 2015)</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">$120M</div>
+            <div class="number-label">Skava acquisition (Apr 2015)</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">$11M</div>
+            <div class="number-label">Sikka's annual compensation (from Feb 2016)</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">23.57%</div>
+            <div class="number-label">Founder votes in favor of Sikka's reappointment</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">₹17.38 Cr</div>
+            <div class="number-label">Rajiv Bansal's severance (24 months' pay)</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">₹5.2 Cr</div>
+            <div class="number-label">First tranche paid to Bansal</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">₹12.17 Cr</div>
+            <div class="number-label">Balance held back, later ordered paid by arbitration</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">$1M</div>
+            <div class="number-label">David Kennedy's special 12-month severance</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">$10B</div>
+            <div class="number-label">Infosys revenue in 2016</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">$20B</div>
+            <div class="number-label">Sikka's 2020 target (scrapped June 2017)</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">₹118 Cr</div>
+            <div class="number-label">Impairment loss on Panaya (Apr 2018)</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">₹589 Cr</div>
+            <div class="number-label">Standalone write-down on Panaya investment</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">12%</div>
+            <div class="number-label">Interest per annum ordered on Bansal's delayed payment</div>
+        </div>
+        <div class="number-card">
+            <div class="number-value">~$45B</div>
+            <div class="number-label">Estimated current value of OpenAI stake Infosys missed</div>
+        </div>
+    </div>
+</div>
+
+<!-- KEY DOCUMENTS -->
+<div class="section">
+    <div class="section-title">Key Documents (Primary Sources)</div>
+    
+    <div class="collapsible open">
+        <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+            <span>Sikka's Resignation Letter — August 18, 2017</span>
+            <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+            <div class="quote-block">
+                "Over the last many months and quarters, we have all been besieged by false, baseless, malicious, and increasingly personal attacks. Allegations that have been repeatedly proven false and baseless by multiple, independent investigations. But despite this, the attacks continue, and worse still, amplified by the very people from whom we all expected the most steadfast support in this great transformation."
+            </div>
+            <div class="quote-block">
+                "It is clear to me that despite our successes over the last three years, and the powerful seeds of innovation that we have sown, I cannot carry out my job as CEO and continue to create value, while also constantly defending against unrelenting, baseless/malicious and increasingly personal attacks."
+            </div>
+            <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/full-text-vishal-sikkas-resignation-letter/articleshow/60113867.cms" target="_blank">→ Times of India: Full Text</a>
+        </div>
+    </div>
+
+    <div class="collapsible">
+        <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+            <span>Murthy's Letter to Advisors — August 14, 2017</span>
+            <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+            <div class="quote-block">
+                "What do some well-meaning shareholders and I want from the Infosys board? Not money, not position for our children and not power. We just do not want the board to drive this institution to death through serious governance deficits in our own life time."
+            </div>
+            <div class="quote-block">
+                "The best way to ensure longevity of any corporation is by pursing good governance. Businesses will go through ups and downs and that is par for the course; but bad governance is not."
+            </div>
+            <div class="quote-block">
+                "I have not commented on Dr. Vishal Sikka's work as is made out by the media. I have not commented about his strategy or its execution since I have not seen him operate from the vantage point of an Infosys board member. I simply do not believe in commenting on anybody without data and facts. My problem is with governance at Infosys. I believe that the fault lies with the current board."
+            </div>
+            <div class="quote-block">
+                "Somehow, public has been made to think by some vested interests that this is a fight between Vishal and us, the founders and the early adopters. That is simply not true."
+            </div>
+            <div class="quote-block">
+                "The general belief among a large number of shareholders is that the current attitude of the board is a clear example of the worst board governance in India's corporate history."
+            </div>
+            <a class="source-link" href="https://www.forbesindia.com/article/special/narayana-murthy-makes-public-letters-to-advisors-and-infosys-board/47917/1" target="_blank">→ Forbes India: Full Letters</a>
+            <a class="source-link" href="https://www.thehindu.com/incoming/full-text-of-narayana-murthys-aug-14-letter-slamming-infosys-board/article62044213.ece" target="_blank" style="margin-left: 8px;">→ The Hindu: Full Text</a>
+        </div>
+    </div>
+
+    <div class="collapsible">
+        <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+            <span>Infosys Board Statement — August 18, 2017</span>
+            <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+            <div class="quote-block">
+                "Mr. Murthy's campaign against the board and the company has had the unfortunate effect to undermine the company's efforts to transform itself. The board has been engaged in a dialogue with the founder to resolve his concerns over the course of a year, trying earnestly to find feasible solutions within the boundaries of law and without compromising its independence. These dialogues have unfortunately not been successful."
+            </div>
+            <div class="quote-block">
+                "Murthy's continuous assault is the primary reason that Vishal Sikka has resigned despite strong board support."
+            </div>
+            <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">→ Quartz: Board Statement</a>
+        </div>
+    </div>
+
+    <div class="collapsible">
+        <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+            <span>Murthy's 12 Questions to the Board (July 8, 2017)</span>
+            <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+            <p style="color: var(--text-dim); font-size: 13px; margin-bottom: 12px;">From Murthy's letter to the Infosys board, made public on August 14, 2017:</p>
+            <ol style="color: var(--text); font-size: 14px; padding-left: 20px; line-height: 2;">
+                <li>What were Rajiv Bansal's objections to the Panaya acquisition?</li>
+                <li>Can the company deny that any employee/relative benefited from Panaya?</li>
+                <li>Can the company certify Panaya was not overvalued?</li>
+                <li>Was there an email from David Kennedy to Sikka saying he could no longer hide the Bansal agreement?</li>
+                <li>Did KPMG auditors unearth this email?</li>
+                <li>Did the board know about the Bansal agreement in October 2015 or only in January 2016?</li>
+                <li>Did Seshasayee lie at the 2016 AGM about Bansal having "special secret competitive data"?</li>
+                <li>Why was David Kennedy given a special severance after hiding information from the board?</li>
+                <li>Why was Kennedy not dismissed in January 2016 when the hiding was discovered, but allowed to resign in December 2016?</li>
+                <li>Did the investigation scope protect the board?</li>
+                <li>Were CAM, LW, and KPMG complicit?</li>
+                <li>Has the culture changed to reward people who hide information from the board?</li>
+            </ol>
+            <a class="source-link" href="https://www.forbesindia.com/article/special/narayana-murthy-makes-public-letters-to-advisors-and-infosys-board/47917/1" target="_blank">→ Forbes India: Full Letters with 12 Questions</a>
+        </div>
+    </div>
+
+    <div class="collapsible">
+        <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+            <span>Murthy's Response to Board Statement — August 18, 2017</span>
+            <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+            <div class="quote-block">
+                "I am extremely anguished by the allegations, tone and tenor of statements. I voluntarily left the Board in 2014 and am not seeking any money, position for children or power. My concern primarily was the deteriorating standard of corporate governance which I have repeatedly brought to the notice of the Infosys board."
+            </div>
+            <div class="quote-block">
+                "It is below my dignity to respond to such baseless insinuations. However, several shareholders who have read the whistle-blower report have told me that it is hard to believe a report produced by a set of lawyers hired by a set of accused, giving a clean chit to the accused, and the accused refusing to disclose why they got a clean chit! They say that this is not the way an impartial and objective investigation should be held."
+            </div>
+            <a class="source-link" href="https://www.thenewsminute.com/news/narayana-murthy-hits-back-infosys-says-below-my-dignity-respond-baseless-insinuations-66995" target="_blank">→ The News Minute: Full Response</a>
+        </div>
+    </div>
+
+    <div class="collapsible">
+        <div class="collapsible-header" onclick="this.parentElement.classList.toggle('open')">
+            <span>Infosys AGM 2017 — Shareholder Confrontation</span>
+            <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+            <div class="quote-block">
+                "Silence would have mortally wounded Infosys. I had no other way to protect the values of this great company."
+            </div>
+            <p style="color: var(--text-dim); font-size: 13px; margin-top: 8px;">Murthy, speaking to investors after Sikka's resignation, defending his public campaign.</p>
+            <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/silence-would-have-mortally-wounded-infosys-murthy/articleshow/60284932.cms" target="_blank">→ Times of India: Murthy's Investor Call</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- COMPLETE SOURCE LIST -->
+<div class="section">
+    <div class="section-title">All Reference Links</div>
+    <div style="display: grid; gap: 10px;">
+        <a class="source-link" href="https://qz.com/india/1056925/a-timeline-of-vishal-sikka-at-infosys-from-a-high-profile-outsider-to-dejected-leader" target="_blank">1. Quartz — Master Timeline with Quotes</a>
+        <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/full-text-vishal-sikkas-resignation-letter/articleshow/60113867.cms" target="_blank">2. Times of India — Sikka Resignation Letter (Full Text)</a>
+        <a class="source-link" href="https://www.forbesindia.com/article/special/narayana-murthy-makes-public-letters-to-advisors-and-infosys-board/47917/1" target="_blank">3. Forbes India — Murthy's Letters to Advisors & Board (Full Text)</a>
+        <a class="source-link" href="https://www.thehindu.com/incoming/full-text-of-narayana-murthys-aug-14-letter-slamming-infosys-board/article62044213.ece" target="_blank">4. The Hindu — Murthy's Aug 14 Letter (Full Text)</a>
+        <a class="source-link" href="https://www.thenewsminute.com/news/narayana-murthy-hits-back-infosys-says-below-my-dignity-respond-baseless-insinuations-66995" target="_blank">5. The News Minute — Murthy Response to Board</a>
+        <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/silence-would-have-mortally-wounded-infosys-murthy/articleshow/60284932.cms" target="_blank">6. Times of India — Murthy Investor Call</a>
+        <a class="source-link" href="https://qz.com/india/1393795/infosys-has-to-pay-rs12-crore-severance-to-ex-cfo-rajiv-bansal" target="_blank">7. Quartz — Bansal Arbitration Win</a>
+        <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/infosys-loses-arbitration-to-pay-former-cfo-more-than-rs-12-crore/articleshow/65853634.cms" target="_blank">8. Times of India — Bansal Ordered Full Severance</a>
+        <a class="source-link" href="https://timesofindia.indiatimes.com/business/india-business/infosys-decides-to-sell-its-subsidiary-panaya/articleshow/63749052.cms" target="_blank">9. Times of India — Panaya Sale Decision</a>
+        <a class="source-link" href="https://www.thehindu.com/business/Industry/infosys-decides-to-sell-israeli-firm-panaya/article23528179.ece" target="_blank">10. The Hindu — Panaya Sale & Board Statement</a>
+        <a class="source-link" href="https://chambers.com/articles/executive-compensation-in-india-summing-up-the-infosys-controversy" target="_blank">11. Chambers — Executive Compensation Analysis</a>
+        <a class="source-link" href="https://www.managementstudyguide.com/panaya-acquisition.htm" target="_blank">12. Management Study Guide — Panaya Controversy</a>
+        <a class="source-link" href="https://en.wikipedia.org/wiki/Infosys" target="_blank">13. Wikipedia — Infosys History & CEO List</a>
+        <a class="source-link" href="https://www.scribd.com/document/395793470/OB-Report-Vishal-Sikka-s-Ouster-From-Infosys" target="_blank">14. Scribd — Academic OB Case Study</a>
+    </div>
+</div>
+
+<footer>
+    <p>Compiled from publicly available sources. No analysis added. No conclusions drawn.</p>
+    <p style="margin-top: 8px; font-size: 12px;">For classroom use. Last updated: August 2026.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
